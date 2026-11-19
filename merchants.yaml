@@ -38,6 +38,7 @@ merchants:
   - {id: chungyo, name: 中友百貨, kind: brand}
   - {id: sogo_taichung, name: 廣三SOGO, kind: brand}
   - {id: dream_mall, name: 夢時代, aliases: [夢時代購物中心, 統一時代百貨高雄店, 南紡購物中心], kind: brand}
+  - {id: nice_plaza, name: 耐斯廣場, kind: brand}
   - {id: hanshin, name: 漢神百貨, kind: brand}
   - {id: hanshin_arena, name: 漢神巨蛋, kind: brand}
   - {id: hanshin_intercontinental, name: 台中漢神洲際購物廣場, kind: brand}
@@ -152,6 +153,7 @@ merchants:
   - {id: mazeking, name: 車麻吉, kind: brand}
   - {id: utaggo, name: uTagGo, kind: brand}
   - {id: carrefour, name: 家樂福, aliases: [萬家福], kind: brand}
+  - {id: da_quan_lian, name: 大全聯, kind: brand}
   - {id: lopia, name: LOPIA, kind: brand}
   - {id: cpc_gas, name: 台灣中油, aliases: [中油], kind: brand}
   - {id: ikea, name: IKEA, aliases: [宜家家居], kind: brand}
@@ -480,3 +482,35 @@ merchants:
   - {id: tsuruha, name: 鶴羽藥妝, aliases: [鶴羽], kind: brand, region: overseas}
   - {id: sapporo_drug, name: 札幌藥妝, kind: brand, region: overseas}
   - {id: go_taxi, name: GO Taxi, kind: brand, region: overseas}
+
+  - {id: dawan, name: 大腕燒肉, aliases: [大腕], kind: brand}
+  - {id: lao_jing, name: 老井極上燒肉, aliases: [老井], kind: brand}
+  - {id: ding_wang, name: 鼎王麻辣鍋, aliases: [鼎王], kind: brand}
+  - {id: wu_lao_guo, name: 無老鍋, kind: brand}
+  - {id: lao_sichuan, name: 老四川巴蜀麻辣燙, aliases: [老四川], kind: brand}
+  - {id: qing_mu, name: 青沐, kind: brand}
+  - {id: suo, name: 所 SUO, aliases: [SUO], kind: brand}
+  - {id: sung, name: 嵩 sung, aliases: [嵩], kind: brand}
+  - {id: jai_zhai, name: JAI 宅, aliases: [JAI], kind: brand}
+  - {id: xin_dongnan, name: 新東南海鮮餐廳, aliases: [新東南], kind: brand}
+  - {id: long_du, name: 龍都酒樓, aliases: [龍都], kind: brand}
+  - {id: ji_pin, name: 吉品海鮮餐廳, aliases: [吉品], kind: brand}
+  - {id: lao_xin, name: 老新台菜, kind: brand}
+  - {id: qing_jing_ze, name: 輕井澤鍋物, aliases: [輕井澤], kind: brand}
+  - {id: tang_zhan, name: 湯棧, kind: brand}
+  - {id: habu, name: Hābu小餐館, aliases: [Hābu], kind: brand}
+  - {id: komboi, name: 空盤 KOMBOI, aliases: [空盤], kind: brand}
+  - {id: ye_lv, name: 野驢小餐館, aliases: [野驢], kind: brand}
+  - {id: rou_fuku, name: 肉料理福, kind: brand}
+  - {id: uncle_shawn, name: UNCLE SHAWN 燒肉餐酒館, aliases: [UNCLE SHAWN], kind: brand}
+  - {id: uncle_ray, name: UNCLE RAY串燒·牛飲·咖喱, aliases: [UNCLE RAY], kind: brand}
+  - {id: shu_shu, name: 蜀叔麻辣鍋, aliases: [蜀叔], kind: brand}
+  - {id: xiao_fangzhou, name: 小方舟串燒酒場, aliases: [小方舟], kind: brand}
+  - {id: mao_dondon, name: 毛丼丼飯專門店, aliases: [毛丼], kind: brand}
+  - {id: mao_fang, name: 毛房蔥柚鍋．冷藏肉專門, aliases: [毛房], kind: brand}
+  - {id: mao_shu, name: 毛蔬亞洲蔬食, aliases: [毛蔬], kind: brand}
+  - {id: le_secret, name: 法國的秘密甜點, kind: brand}
+  - {id: fa_peng, name: 法朋烘焙甜點坊, aliases: [法朋], kind: brand}
+  - {id: miss_v, name: Miss V Bakery, aliases: [Miss V], kind: brand}
+  - {id: simple_kaffa, name: 興波咖啡, aliases: [Simple Kaffa], kind: brand}
+  - {id: star_ktv, name: 星聚點KTV, aliases: [星聚點], kind: brand}

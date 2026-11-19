@@ -3,26 +3,26 @@ name: 中國信託 LINE Pay 卡
 issuer: 中國信託
 networks: [visa, mastercard, jcb]
 reward: line_points
-source: https://www.ctbcbank.com/content/dam/minisite/long/creditcard/LINEPay/page_food.html
+source: https://www.ctbcbank.com/content/dam/minisite/long/creditcard/LINEPay/notice.html
 effective:
   from: "2026-07-01"
   to: "2026-12-31"
 settlement:
   note: Visa / JCB 指定通路要先在銀行登錄才有加碼。上限是日曆季。
-caveat: 1 LINE POINT 先按 1 元。Shopback 這類導購加碼沒有寫進規則。
+caveat: 1 LINE POINT 先按 1 元。Shopback 這類導購加碼沒有寫進規則。海外 2.8% 只限信用卡（簽帳金融卡只有 1%），且排除歐盟。指定通路名單每季可能調整。
 tiers:
   - {id: standard, name: 一般}
 flags:
   - {id: "enrolled:visa_h2", name: 已登錄 Visa 指定通路}
   - {id: "enrolled:jcb_h2", name: 已登錄 JCB 指定通路}
 groups:
-  visa_promo: [uber_eats, starbucks, shopee, taobao, netflix, ikea]
-  jcb_promo: [sushiro, kura_sushi, mos_burger, komeda, lopia, uniqlo, gu, donki, nitori]
+  visa_promo: [uber_eats, starbucks, shopee, taobao, netflix, ikea, trip_com, airbnb, wan_jia_fu, le_jia_kang, coupang]
+  jcb_promo: [sushiro, kura_sushi, mos_burger, komeda, uniqlo, gu, donki, nitori, tigerair]
   excluded: [seven_eleven, family_mart, hi_life, ok_mart, pxmart, utilities, telecom, tax, insurance]
 rules:
   - id: overseas
     label: 海外實體
-    when: {regions: [overseas], rails: [card_present]}
+    when: {regions: [overseas], rails: [card_present, apple_pay, google_pay, samsung_pay]}
     rate: 0.028
   - id: visa_promo
     label: Visa 指定通路

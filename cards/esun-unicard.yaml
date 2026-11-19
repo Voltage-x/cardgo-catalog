@@ -10,7 +10,7 @@ effective:
 settlement:
   note: 百大加碼以每月最後一天的方案結算。換方案或已選通路時，本月已記的消費會依新設定重算。
   retroactive: calendar_month
-caveat: 用 LINE Pay 等支付去買電商或百貨時，銀行可能改算成行動支付。1 點 e point 先按 1 元。
+caveat: 用 LINE Pay 等支付去買電商或百貨時，銀行可能改算成行動支付。1 點 e point 先按 1 元。基本回饋不含歐盟實體交易，這裡只擋有建檔的法、德、義，其他歐盟國家沒有建檔。
 tiers:
   - {id: standard, name: 一般}
 flags:
@@ -56,6 +56,8 @@ groups:
     - dream_plaza
     - ever_rich
     - global_mall
+    - wan_jia_fu
+    - le_jia_kang
     - watsons
     - cosmed
     - trplus
@@ -147,11 +149,11 @@ rules:
     kind: general
     label: 一般消費
     when: {flags_all: [ebill, autodebit]}
-    unless: {any_merchant: ["group:excluded"]}
+    unless: {any_merchant: ["group:excluded", france, germany, italy]}
     rate: 0.01
   - id: base_ebill
     kind: general
     label: 一般消費
     when: {flags_all: [ebill], flags_none: [autodebit]}
-    unless: {any_merchant: ["group:excluded"]}
+    unless: {any_merchant: ["group:excluded", france, germany, italy]}
     rate: 0.003

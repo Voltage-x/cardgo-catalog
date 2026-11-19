@@ -3,14 +3,14 @@ name: 國泰世華 CUBE
 issuer: 國泰世華
 networks: [visa, mastercard, jcb]
 reward: cathay_tree_point
-source: https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube
+source: https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list
 effective:
   from: "2026-01-01"
   to: "2026-12-31"
 settlement:
   note: 指定方案以當天最後一次切換回溯整天。沒切到的消費走一般消費。
   retroactive: calendar_day
-caveat: 費率依 2026 公開方案。LEVEL 2/3 的達成條件在銀行端，這裡只記你現在的等級。秋日遊的領券加碼、Klook 指定日本商品 5% 沒有計。日本實體 3.5% 要選「日本」，不含其他國家。全支付只算選了全支付的國內消費。
+caveat: 費率依 2026 公開方案。LEVEL 2/3 的達成條件在銀行端，這裡只記你現在的等級。慶生月限生日當月切換，生日次月 1 日會自動切回集精選；名單每季公告，這裡是 2026 Q4（10/1~12/31）。慶生月的餐廳不含百貨、飯店、商場內門市，也不含透過訂票、線上訂位平台的消費。全支付 2026/4/22 起、固定回饋 2026/8/3 起，都到 12/31。秋日遊 12/1 起會自動切回集精選。集精選的超市不含大全聯。秋日遊的領券加碼、Klook 指定日本商品 5% 沒有計。日本實體 3.5% 要選「日本」，不含其他國家。全支付只算選了全支付的國內消費。
 tiers:
   - {id: l1, name: Level 1}
   - {id: l2, name: Level 2}
@@ -23,6 +23,7 @@ schemes:
   - {id: fpg, name: 台塑家}
   - {id: pxpay, name: 全支付}
   - {id: autumn, name: 秋日遊}
+  - {id: birthday, name: 慶生月}
   - {id: fixed, name: 固定回饋, lock_until: "2026-12-31"}
 switches:
   - {id: daily, max: 1, period: calendar_day, actions: [change_scheme]}
@@ -50,6 +51,7 @@ groups:
     - chungyo
     - sogo_taichung
     - dream_mall
+    - nice_plaza
     - hanshin
     - hanshin_arena
     - crescent
@@ -155,7 +157,9 @@ groups:
     - icharging
     - mazeking
     - utaggo
-    - carrefour
+    - pxmart
+    - wan_jia_fu
+    - le_jia_kang
     - lopia
     - cpc_gas
     - seven_eleven
@@ -259,6 +263,56 @@ groups:
     - gu
     - klook
     - trip_com
+  birthday_10:
+    - dawan
+    - cha_liu
+    - lao_jing
+    - uma_yakiniku
+    - ding_wang
+    - wu_lao_guo
+    - lao_sichuan
+    - zhanji
+    - qing_mu
+    - suo
+    - sung
+    - jai_zhai
+    - xin_dongnan
+    - long_du
+    - ji_pin
+    - lao_xin
+    - qing_jing_ze
+    - tang_zhan
+    - habu
+    - komboi
+    - ye_lv
+    - rou_fuku
+    - sushiro
+    - uncle_shawn
+    - uncle_ray
+    - shu_shu
+    - xiao_fangzhou
+    - mao_dondon
+    - mao_fang
+    - mao_shu
+    - le_secret
+    - fa_peng
+    - miss_v
+    - simple_kaffa
+    - tokyo_disney
+    - usj
+    - playstation
+    - nintendo
+    - bahamut
+    - cashbox
+    - holiday_ktv
+    - star_ktv
+    - xiang_wenxin
+  birthday_5:
+    - funnow
+  birthday_35:
+    - shin_kong_mitsukoshi
+    - uber_eats
+    - klook
 rules:
   - id: dining
     label: 樂饗購
@@ -286,16 +340,19 @@ rules:
     rate: 0.02
   - id: fixed_overseas
     label: 固定回饋海外
+    effective: {from: "2026-08-03", to: "2026-12-31"}
     when: {schemes: [fixed], regions: [overseas]}
     rate: 0.025
   - id: fixed_general
     kind: general
     label: 固定回饋
+    effective: {from: "2026-08-03", to: "2026-12-31"}
     when: {schemes: [fixed]}
     unless: {any_merchant: [insurance]}
     rate: 0.012
   - id: pxpay
     label: 全支付
+    effective: {from: "2026-04-22", to: "2026-12-31"}
     when: {schemes: [pxpay], regions: [domestic], rails: [pxpay], any_merchant: [pxpay]}
     rate: 0.02
   - id: autumn_8
@@ -328,6 +385,21 @@ rules:
     effective: *autumn
     when: {schemes: [autumn], any_merchant: ["group:autumn_3"]}
     rate: 0.03
+  - id: birthday_10
+    label: 慶生月
+    effective: &birthday {from: "2026-10-01", to: "2026-12-31"}
+    when: {schemes: [birthday], any_merchant: ["group:birthday_10"]}
+    rate: 0.10
+  - id: birthday_5
+    label: 慶生月
+    effective: *birthday
+    when: {schemes: [birthday], any_merchant: ["group:birthday_5"]}
+    rate: 0.05
+  - id: birthday_35
+    label: 慶生月
+    effective: *birthday
+    when: {schemes: [birthday], any_merchant: ["group:birthday_35"]}
+    rate: 0.035
   - id: general
     kind: general
     label: 一般消費

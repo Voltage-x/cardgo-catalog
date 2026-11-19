@@ -3,13 +3,13 @@ name: 聯邦 M
 issuer: 聯邦銀行
 networks: [mastercard]
 reward: twd_cash
-source: https://card.ubot.com.tw/CardDetail/cardDetail203
+source: https://card.ubot.com.tw/ecard_source/html/CardDetail/cardDetail203.htm
 effective:
   from: "2026-01-01"
   to: "2026-12-31"
 settlement:
   note: 指定交通旅遊上限是日曆月，達上限後改計較低費率。電子帳單和保費分期要自己勾。
-caveat: 有電子帳單才是國內 1%、國外面對面 3%、國外非面對面 1.5%；沒有則國內 0.5%、國外 1.5%。指定交通旅遊 6% 月上限 300，達上限後有電子帳單改 1%、沒有改 0.5%。航空和國內飯店以銀行交易型態為準，這裡只用已建檔店家。英、法、德、義實體店不計一般回饋；同清單裡其他歐洲國家沒有建檔。保費 1.2% 與分期二選一，活動期間上限 1 萬元這裡沒有計。自動加值每筆 5 元、跨三場景另贈 250 元沒有計。選 Apple Pay 等支付時改算非面對面。分期交易不計。
+caveat: 期間限定 2026/2/1-12/31 國外消費 3% 無上限（含實體、網路與歐洲），這裡整個 2026 都按活動算，未辦電子帳單才是 1.5%。活動結束後回實體 3%、非實體 1.5%。歐洲不回饋清單實際 31 國（113/2/1 起），這裡只建檔英法德義，活動期間未擋。指定交通旅遊 6% 月上限 300，達上限後有電子帳單改 1%、沒有改 0.5%。航空和國內飯店以銀行交易型態為準，這裡只用已建檔店家。保費 1.2% 與分期二選一，活動期間上限 1 萬元這裡沒有計。自動加值每筆 5 元、跨三場景另贈 250 元沒有計。選 Apple Pay 等支付時改算非面對面。分期交易不計。
 flags:
   - {id: ebill, name: 電子化帳單}
   - {id: insurance_installment, name: 已登錄保費分期}
@@ -54,14 +54,12 @@ rules:
     kind: general
     label: 國外實體
     when: {regions: [overseas], rails: [card_present], flags_all: [ebill]}
-    unless: {any_merchant: ["group:europe"]}
     rate: 0.03
   - id: overseas
     kind: general
     label: 國外消費
     when: {regions: [overseas], flags_all: [ebill]}
-    unless: {any_merchant: ["group:europe"]}
-    rate: 0.015
+    rate: 0.03
   - id: overseas_plain
     kind: general
     label: 國外消費

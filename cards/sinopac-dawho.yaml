@@ -8,11 +8,14 @@ effective:
   from: "2026-07-01"
   to: "2026-12-31"
 settlement:
-  note: 加碼與悠遊卡上限依結帳日的帳單週期，不是日曆月。等級要自己選，app 不會判斷任務有沒有達成。
+  note: 加碼與悠遊卡上限依結帳日的帳單週期，不是日曆月。任務（DAWHO 帳戶自動扣繳＋電子或行動帳單）要用旗標勾，app 不會判斷有沒有達成。
 tiers:
   - {id: dada, name: 大大}
   - {id: dahu, name: 大戶}
   - {id: dahu_plus, name: 大戶 Plus}
+flags:
+  - {id: autodebit, name: DAWHO 帳戶自動扣繳}
+  - {id: ebill, name: 電子或行動帳單}
 rules:
   - id: domestic_base
     kind: general
@@ -28,7 +31,7 @@ rules:
     rate: 0.02
   - id: domestic_bonus
     label: 國內任務加碼
-    when: {regions: [domestic], tiers: [dahu, dahu_plus]}
+    when: {regions: [domestic], tiers: [dahu, dahu_plus], flags_all: [autodebit, ebill]}
     unless: {any_merchant: [easycard_autoload, insurance]}
     mode: extra
     rate_by_tier: {dahu: 0.025, dahu_plus: 0.04}
@@ -38,7 +41,7 @@ rules:
       max_reward_by_tier: {dahu: 400, dahu_plus: 1000}
   - id: overseas_bonus
     label: 海外任務加碼
-    when: {regions: [overseas], tiers: [dahu, dahu_plus]}
+    when: {regions: [overseas], tiers: [dahu, dahu_plus], flags_all: [autodebit, ebill]}
     unless: {any_merchant: [easycard_autoload, insurance]}
     mode: extra
     rate_by_tier: {dahu: 0.025, dahu_plus: 0.04}
@@ -48,7 +51,7 @@ rules:
       max_reward_by_tier: {dahu: 400, dahu_plus: 1000}
   - id: easycard
     label: 悠遊卡自動加值
-    when: {any_merchant: [easycard_autoload], tiers: [dahu, dahu_plus]}
+    when: {any_merchant: [easycard_autoload], tiers: [dahu, dahu_plus], flags_all: [autodebit, ebill]}
     rate_by_tier: {dahu: 0.03, dahu_plus: 0.05}
     cap:
       id: dawho_easycard
