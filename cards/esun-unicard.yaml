@@ -6,11 +6,11 @@ reward: esun_epoint
 source: https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/unicard
 effective:
   from: "2026-07-01"
-  to: "2026-12-31"
+  to: "2027-06-30"
 settlement:
   note: 百大加碼以每月最後一天的方案結算。換方案或已選通路時，本月已記的消費會依新設定重算。
   retroactive: calendar_month
-caveat: 用 LINE Pay 等支付去買電商或百貨時，銀行可能改算成行動支付。1 點 e point 先按 1 元。基本回饋不含歐盟實體交易，這裡只擋有建檔的法、德、義，其他歐盟國家沒有建檔。
+caveat: 用 LINE Pay 等支付去買電商或百貨時，銀行可能改算成行動支付。1 點 e point 先按 1 元。基本回饋不含歐盟實體交易，這裡只擋有建檔的法、德、義，其他歐盟國家沒有建檔。 2027上半年百大名單已更新，任意選原有已移除通路須重新設定；UP選仍須達指定任務或訂閱149點。首次申辦JCB的LINE Pay加碼及指定保單另有時限與條件，未計入常態規則。
 tiers:
   - {id: standard, name: 一般}
 flags:
@@ -25,6 +25,109 @@ switches:
 groups:
   excluded: [seven_eleven, family_mart, hi_life, ok_mart, pxmart, tax, utilities]
   unicard_top100:
+    - esun_wallet
+    - line_pay
+    - pxpay
+    - easy_wallet
+    - pluspay
+    - ipass_money
+    - icash_pay
+    - alipay
+    - momo
+    - shopee
+    - taobao
+    - coupang
+    - shin_kong_mitsukoshi
+    - far_eastern_sogo
+    - far_eastern_garden
+    - far_eastern_dept
+    - big_city
+    - hanshin
+    - hanshin_intercontinental
+    - breeze
+    - taipei_101
+    - gloria_outlets
+    - mitsui_outlet
+    - eslite
+    - showtime
+    - lalaport
+    - uni_style
+    - dream_plaza
+    - global_mall
+    - wan_jia_fu
+    - le_jia_kang
+    - cosmed
+    - trplus
+    - hola
+    - hoi
+    - uniqlo
+    - net_store
+    - medfirst
+    - cadomo
+    - uber_eats
+    - foodpanda
+    - wowprime
+    - cpc_gas
+    - fpg_pay
+    - taiwan_taxi
+    - tra
+    - thsr
+    - uber
+    - china_airlines
+    - eva_air
+    - jal
+    - tigerair
+    - peach
+    - scoot
+    - trip_com
+    - booking
+    - hotels
+    - expedia
+    - kkday
+    - klook
+    - lion_travel
+    - cola_tour
+    - set_tour
+    - agoda
+    - five_blessings
+    - galilee
+    - find_tour
+    - hihung
+    - phoenix_tour
+    - japan
+    - korea
+    - thailand
+    - vietnam
+    - singapore
+    - malaysia
+    - philippines
+    - china
+    - hong_kong
+    - macau
+    - usa
+    - canada
+    - uk
+    - france
+    - germany
+    - italy
+    - australia
+    - new_zealand
+    - apple_store
+    - xiaomi
+    - e_life
+    - tsannkuen
+    - tixcraft
+    - vieshow
+    - ambassador
+    - shin_kong_cinema
+    - cashbox
+    - esun_donate
+    - tesla
+    - skm_park
+    - simple_mart
+    - showtime_cinema
+    - holiday_ktv
+  unicard_top100_2026:
     - esun_wallet
     - line_pay
     - pxpay
@@ -128,18 +231,22 @@ groups:
     - tesla
 rules:
   - id: bonus_simple
+    effective: {from: "2027-01-01", to: "2027-06-30"}
     label: 簡單選加碼
     when: {schemes: [simple], any_merchant: ["group:unicard_top100"]}
     mode: extra
     rate: 0.02
     cap: {id: unicard_bonus, max_reward: 1000, period: calendar_month}
   - id: bonus_pick
+    effective: {from: "2027-01-01", to: "2027-06-30"}
     label: 任意選加碼
     when: {schemes: [pick8], any_merchant: [picked]}
+    unless: {any_merchant: [jko, ever_rich, watsons]}
     mode: extra
     rate: 0.025
     cap: {id: unicard_bonus, max_reward: 1000, period: calendar_month}
   - id: bonus_up
+    effective: {from: "2027-01-01", to: "2027-06-30"}
     label: UP選加碼
     when: {schemes: [up], any_merchant: ["group:unicard_top100"]}
     mode: extra
@@ -157,3 +264,26 @@ rules:
     when: {flags_all: [ebill], flags_none: [autodebit]}
     unless: {any_merchant: ["group:excluded", france, germany, italy]}
     rate: 0.003
+
+  # 2026 下半年加碼；2027/1/1 起使用新百大名單。
+  - id: bonus_simple_2026
+    effective: {from: "2026-07-01", to: "2026-12-31"}
+    label: 簡單選加碼
+    when: {schemes: [simple], any_merchant: ["group:unicard_top100_2026"]}
+    mode: extra
+    rate: 0.02
+    cap: {id: unicard_bonus, max_reward: 1000, period: calendar_month}
+  - id: bonus_pick_2026
+    effective: {from: "2026-07-01", to: "2026-12-31"}
+    label: 任意選加碼
+    when: {schemes: [pick8], any_merchant: [picked]}
+    mode: extra
+    rate: 0.025
+    cap: {id: unicard_bonus, max_reward: 1000, period: calendar_month}
+  - id: bonus_up_2026
+    effective: {from: "2026-07-01", to: "2026-12-31"}
+    label: UP選加碼
+    when: {schemes: [up], any_merchant: ["group:unicard_top100_2026"]}
+    mode: extra
+    rate: 0.035
+    cap: {id: unicard_bonus, max_reward: 5000, period: calendar_month}

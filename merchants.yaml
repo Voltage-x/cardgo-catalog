@@ -514,3 +514,121 @@ merchants:
   - {id: miss_v, name: Miss V Bakery, aliases: [Miss V], kind: brand}
   - {id: simple_kaffa, name: 興波咖啡, aliases: [Simple Kaffa], kind: brand}
   - {id: star_ktv, name: 星聚點KTV, aliases: [星聚點], kind: brand}
+
+  # 2027 上半年及第一季新增指定通路
+  - {id: nanfang, name: 南紡購物中心, kind: brand, aliases: [南紡]}
+  - {id: pasmo, name: PASMO, kind: brand}
+  - {id: icoca, name: ICOCA, kind: brand}
+  - {id: cathay_hotels, name: 國泰飯店觀光事業, kind: brand, aliases: [慕軒飯店]}
+  - {id: hanshe, name: 寒舍集團, kind: brand}
+  - {id: evergreen_hotels, name: 台灣長榮酒店, kind: brand}
+  - {id: hoshinoya_guguan, name: 虹夕諾雅 谷關, kind: brand}
+  - {id: pxpay_wallet, name: PXPay, kind: rail, aliases: [PX Pay], rail: pxpay_wallet}
+  - {id: niu_hua, name: 牛花燒肉, kind: brand}
+  - {id: jiang_lao_die_hotpot, name: 蔣老爹愛吃鍋, kind: brand}
+  - {id: jiang_lao_die_shabu, name: 蔣老爹涮涮鍋, kind: brand}
+  - {id: jiu_yin, name: 玖尹, kind: brand}
+  - {id: jun_yin, name: 君尹, kind: brand}
+  - {id: brise, name: Brisé 法式料理, kind: brand}
+  - {id: haishang, name: 海上 花膠雞湯海鮮火鍋, kind: brand}
+  - {id: no_code, name: NO CODE Taipei, kind: brand}
+  - {id: li_chiu, name: 立秋 Li Chiu, kind: brand}
+  - {id: ru_jiao, name: 如嬌花膠雞, kind: brand}
+  - {id: ru_yan, name: 如嫣私廚, kind: brand}
+  - {id: ru_chang, name: 如嫦卜卜蜆, kind: brand}
+  - {id: sam_won_garden, name: 三元花園韓式餐廳, kind: brand}
+  - {id: cuo_mi, name: 厝秘, kind: brand}
+  - {id: yi_ding, name: 易鼎活蝦, kind: brand}
+  - {id: pastaio, name: Pastaio, kind: brand}
+  - {id: pastaio_noodle, name: Pastaio noodle cafe, kind: brand}
+  - {id: chih_rou_rou, name: 吃肉肉CHIH ROU ROU, kind: brand}
+  - {id: aposo, name: 艾波索幸福甜點, kind: brand}
+  - {id: taipei_american_school, name: 台北美國學校, kind: brand}
+  - {id: taipei_european_school, name: 台北歐洲學校, kind: brand}
+  - {id: kang_chiao_school, name: 康橋國際學校, kind: brand}
+  - {id: fuhsing_school, name: 臺北市私立復興實驗學校, kind: brand}
+  - {id: weigel_school, name: 臺北市私立薇閣學校, kind: brand}
+  - {id: tsai_hsing_school, name: 臺北市私立再興學校, kind: brand}
+  - {id: kaohsiung_american_school, name: 高雄美國學校, kind: brand}
+  - {id: morrison_academy, name: 馬禮遜美國學校, kind: brand}
+  - {id: dominican_school, name: 台北市私立道明外僑學校, kind: brand}
+  - {id: hsinchu_american_school, name: 新竹康乃薾美國學校, kind: brand}
+  - {id: li_ren_school, name: 台北私立立人國際國小, kind: brand}
+  - {id: washington_education, name: 台中華盛頓教育機構, kind: brand}
+  - {id: taipei_kuei_shan, name: 台北奎山學校, kind: brand}
+  - {id: eden, name: 伊甸基金會, kind: brand}
+  - {id: red_nose, name: 紅鼻子醫生, kind: brand}
+  - {id: tfcf, name: 家扶基金會, kind: brand}
+  - {id: syinlu, name: 喜憨兒基金會, kind: brand}
+  - {id: cathay_foundation, name: 國泰世華銀行基金會, kind: brand}
+  - {id: saizeriya, name: 薩莉亞, kind: brand}
+  - {id: syabuyo, name: 涮乃葉, kind: brand}
+  - {id: yayoi, name: YAYOI彌生軒, kind: brand}
+  - {id: ootoya, name: 大戶屋, kind: brand}
+  - {id: little_tree_food, name: 小小樹食, kind: brand}
+  - {id: tamed_fox, name: TAMED FOX, kind: brand}
+  - {id: qiaohu_park, name: 巧虎夢想樂園, kind: brand}
+  - {id: lihpaoland, name: 麗寶樂園, kind: brand}
+  - {id: leofoo_village, name: 六福村主題樂園, kind: brand}
+  - {id: formosan_aboriginal, name: 九族文化村, kind: brand}
+  - {id: little_ding_dong, name: 小叮噹科學園區主題樂園, kind: brand}
+  - {id: janfusun, name: 劍湖山世界主題樂園, kind: brand}
+  - {id: eda_themepark, name: 義大遊樂世界, kind: brand}
+  - {id: playhouse, name: 樂幼屋, kind: brand}
+  - {id: window_on_china, name: 小人國主題樂園, kind: brand}
+  - {id: farglory_ocean, name: 遠雄海洋公園, kind: brand}
+  - {id: ntsec, name: 國立臺灣科學教育館, kind: brand}
+  - {id: westin_daxi, name: 大溪笠復威斯汀度假酒店, kind: brand}
+  - {id: silks_place_yilan, name: 蘭城晶英酒店, kind: brand}
+  - {id: cozzi, name: 和逸飯店, kind: brand}
+  - {id: fullon_lihpao, name: 麗寶福容大飯店, kind: brand}
+  - {id: eda_royal, name: 義大皇家酒店, kind: brand}
+  - {id: caesar_kenting, name: 墾丁凱撒大飯店, kind: brand}
+  - {id: farglory_hualien, name: 花蓮遠雄悅來大飯店, kind: brand}
+  - {id: grand_cosmos_ruisui, name: 瑞穗天合國際觀光酒店, kind: brand}
+  - {id: leofoo_resort, name: 六福莊, kind: brand}
+  - {id: famehall, name: 桃園名人堂花園大飯店, kind: brand}
+  - {id: wellspring, name: 晶泉丰旅, kind: brand}
+  - {id: wyndham_sun_moon_lake, name: 日月潭力麗溫德姆溫泉酒店, kind: brand}
+  - {id: taih_urban, name: 高雄承億酒店, kind: brand}
+  - {id: mamilove, name: 媽咪愛, kind: brand}
+  - {id: lovebaby, name: 樂兒屋, kind: brand}
+  - {id: bubuluv, name: 寶齡婦幼館步步樂, kind: brand}
+  - {id: angelbaby, name: 安琪兒婦嬰百貨, kind: brand}
+  - {id: yierle, name: 宜兒樂, kind: brand}
+  - {id: leezenbaby, name: 麗兒采家, kind: brand}
+  - {id: taobaby, name: Taobaby濤寶日記, kind: brand}
+  - {id: pretty_mom, name: 俏媽咪, kind: brand}
+  - {id: mamahao, name: 媽媽好, kind: brand}
+  - {id: noodle_boo, name: Noodle & Boo, kind: brand}
+  - {id: maruru, name: MARURU, kind: brand}
+  - {id: konny, name: Konny, kind: brand}
+  - {id: yamaha_music, name: Yamaha音樂教室, kind: brand}
+  - {id: iski, name: iSKI滑雪俱樂部, kind: brand}
+  - {id: baby_swim, name: 汐游寶寶風城游汐谷, kind: brand}
+  - {id: tutorabc_junior, name: TutorABC Junior, kind: brand}
+  - {id: fiftyone_talk, name: 51Talk, kind: brand}
+  - {id: simple_mart, name: 美廉社, kind: brand}
+  - {id: showtime_cinema, name: 秀泰影城, kind: brand}
+  - {id: kebuke, name: 可不可熟成茶行, kind: brand}
+  - {id: yimuri, name: 一沐日, kind: brand}
+  - {id: daming, name: 大茗本位製茶堂, kind: brand}
+  - {id: qingshan, name: 青山青茶專業製作, kind: brand}
+  - {id: jiyuan, name: 季緣, kind: brand}
+  - {id: louisa, name: 路易莎咖啡, kind: brand}
+  - {id: wanchachuan, name: 万茶川, kind: brand}
+  - {id: heiankyo, name: 平安京茶事, kind: brand}
+  - {id: aki_matcha, name: Aki Matcha Bar, kind: brand}
+  - {id: orii_matcha, name: Orii Matcha, kind: brand}
+  - {id: naka_matcha, name: Naka Matcha, kind: brand}
+  - {id: bbq_chicken, name: 起家雞bb.q CHICKEN, kind: brand}
+  - {id: kyochon, name: 橋村炸雞, kind: brand}
+  - {id: slice_shop, name: The Slice Shop, kind: brand}
+  - {id: pet_park, name: 寵物公園, kind: brand}
+  - {id: fish_fish, name: 魚中魚寵物水族, kind: brand}
+  - {id: et_pet, name: 東森寵物雲, kind: brand}
+  - {id: dogcatstar, name: 汪喵星球, kind: brand}
+  - {id: monster_pet, name: 怪獸部落, kind: brand}
+  - {id: pet_good, name: 寵物好事, kind: brand}
+  - {id: pet_paradise, name: 寵物樂園, kind: brand}
+  - {id: ur_living, name: 眠豆腐UR LIVING, kind: brand}

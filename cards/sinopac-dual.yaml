@@ -6,13 +6,14 @@ reward: twd_cash
 source: https://bank.sinopac.com/sinopacBT/personal/credit-card/introduction/bankcard/dual-currency-card.html
 effective:
   from: "2026-07-01"
-  to: "2026-12-31"
+  to: "2027-06-30"
 settlement:
   note: 精選通路加碼上限依結帳日的帳單週期，三種幣別合併計算。兩項任務要自己勾。
-caveat: 國內 1%、國外 2% 無上限，保費另計 1.2%。特定行銷專案保費與已分期的保費不計。國外回饋入外幣帳戶，這裡按等值台幣。精選通路加碼 4% 要同時完成永豐臺外幣自動扣繳加電子帳單，以及前月資產月均 10 萬或當月大戶。網購算不算國外，看帳單有沒有國外交易，這裡用你標的國內外。國外實體加碼把實體刷卡當成面對面。分期不計。
+caveat: 國內 1%、國外 2% 無上限，保費另計 1.2%。特定行銷專案保費與已分期的保費不計。國外回饋入外幣帳戶，這裡按等值台幣。精選通路加碼 4% 要同時完成永豐臺外幣自動扣繳加電子帳單，以及前月資產月均 10 萬或當月大戶。網購算不算國外，看帳單有沒有國外交易，這裡用你標的國內外。國外實體加碼將實體刷卡及Apple Pay、Google Pay、Samsung Pay視為面對面；App無法判別代碼化行動支付是否為網路交易，非面對面者不適用此加碼。分期不計。 2027/1/1~6/30新辦幣倍卡（含原持卡人加辦不同幣別）可另享Apple Pay／Google Pay加碼2%，每月上限200元，三幣別合併。須自行確認資格並勾選。
 flags:
   - {id: linked, name: 永豐臺外幣自動扣繳＋電子帳單}
-  - {id: qualified, name: 前月資產 10 萬或當月大戶}
+  - {id: qualified, name: 前月資產 10 萬或當月大戶/大戶Plus}
+  - {id: new_2027h1, name: 2027上半年新申辦幣倍卡}
 groups:
   selected:
     - suica
@@ -77,6 +78,8 @@ groups:
     - galilee
     - hihung
     - king_travel
+    - pasmo
+    - icoca
 rules:
   - id: domestic
     kind: general
@@ -105,8 +108,16 @@ rules:
     when:
       flags_all: [linked, qualified]
       regions: [overseas]
-      rails: [card_present]
+      rails: [card_present, apple_pay, google_pay, samsung_pay]
     unless: {any_merchant: ["group:selected", insurance]}
     mode: extra
     rate: 0.04
     cap: {id: dual_selected, max_reward: 800, period: billing_cycle}
+  - id: new_payment
+    effective: {from: "2027-01-01", to: "2027-06-30"}
+    label: 新申辦指定行動支付
+    when: {flags_all: [new_2027h1], rails: [apple_pay, google_pay]}
+    unless: {any_merchant: [insurance, tax, utilities, pxmart, da_quan_lian, seven_eleven, family_mart, hi_life, ok_mart]}
+    mode: extra
+    rate: 0.02
+    cap: {id: dual_new_payment, max_reward: 200, period: calendar_month}
