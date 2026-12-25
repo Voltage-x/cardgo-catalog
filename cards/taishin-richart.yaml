@@ -10,7 +10,9 @@ effective:
 settlement:
   note: 指定方案以當天最後一次切換回溯整天。沒切到的消費走一般消費，保費固定 1.3%。
   retroactive: calendar_day
-caveat: 費率是有設定台新帳戶扣繳後的數字；沒扣繳時切換刷最高 1.3%。Pay著刷只算台新 Pay、台新 Pay+（3.8%）或 LINE Pay、全盈+Pay（2.3%），實體卡不算。台新 Pay 綁超商單筆限額 3,000 元。全家和 7-ELEVEN 實體卡不回饋。天天刷的這兩家 3.3% 也要台新 Pay，這裡沒有另計。指定店走外送或電商只算 3.3%。手動刷卡繳保費在各方案下是該方案費率（假日刷 2%），這裡一律算 1.3%，會低估。假日刷依行事曆自動判斷，當天沒有資料就當非假日。加碼消費以永久額度加 30 萬為上限，這裡沒有計。Chill 刷只到 2026/12/31。1 點台新 Point 先按 1 元。
+caveat: 費率是有設定台新帳戶扣繳後的數字；沒扣繳時切換刷最高 1.3%。Pay著刷只算台新 Pay、台新 Pay+（3.8%）或 LINE Pay、全盈+Pay（2.3%），實體卡不算。台新 Pay 綁超商單筆限額 3,000 元。全家和 7-ELEVEN 實體卡不回饋。天天刷的這兩家 3.3% 也要台新 Pay，這裡沒有另計。指定店走外送或電商只算 3.3%。手動刷卡繳保費在各方案下是該方案費率（假日刷 2%），這裡一律算 1.3%，會低估。假日刷依行事曆自動判斷，當天沒有資料就當非假日。加碼消費以永久額度加 30 萬為上限，這裡沒有計。Chill刷2.0於2027/1/1~3/31適用新名單。LINE Pay領券加碼0.7%限國內新臺幣，每月需領券並有台新帳戶自動扣繳及官方LINE綁定，額滿為止；須自行勾選當月資格。保費新戶首筆指定加碼因無法判定一次性及歷史投保條件未計。1 點台新 Point 先按 1 元。
+flags:
+  - {id: "enrolled:linepay_2027q1", name: 已領當月LINE Pay加碼券並達任務}
 schemes:
   - {id: daily, name: 天天刷}
   - {id: chill, name: Chill刷}
@@ -100,6 +102,106 @@ groups:
     - salomon
     - lululemon
   chill_3: [apple_store, studio_a, dji, insta360, gopro, shopee, taobao, coupang, uber_eats]
+  chill_10_2027:
+    - zhanji
+    - wancook
+    - haidilao
+    - uma_yakiniku
+    - cha_liu
+    - shinchon
+    - yakiniku_masamune
+    - tansuo_mali
+    - jitang_uncle
+    - gonna
+    - brun
+    - cafe_acme
+    - antipodean
+    - second_floor
+    - the_diner
+    - fake_sober
+    - draft_land
+    - taihu_brew
+    - abv
+    - bar_tcrc
+    - bar_home
+    - phowa
+    - moonrock
+    - taiwan_driver
+    - motodomo
+    - fifty_lan
+    - de_zheng
+    - wu_tong
+    - gui_ji
+    - ug_tea
+    - ding_ge
+    - cafen
+    - arabica
+    - compose_coffee
+    - kebuke
+    - yimuri
+    - daming
+    - qingshan
+    - jiyuan
+    - louisa
+    - wanchachuan
+    - heiankyo
+    - aki_matcha
+    - orii_matcha
+    - naka_matcha
+    - sushiro
+    - kura_sushi
+    - bbq_chicken
+    - kyochon
+    - slice_shop
+  chill_5_2027:
+    - weverse
+    - k_monstar
+    - weileke
+    - five_music
+    - fairy_tree
+    - fanme
+    - nol
+    - bahamut
+    - bookwalker
+    - animate
+    - rakuten_kobo
+    - readmoo
+    - netflix
+    - disney_plus
+    - elta
+    - pinkoi
+    - haohao_bio
+    - popcare
+    - dietitian_lite
+    - vitabox
+    - myprotein
+    - urmart
+    - anytime_fitness
+    - fitness_factory
+    - world_gym
+    - hypercore
+    - kx_pilates
+    - hu_tie
+    - fit_17
+    - adidas
+    - new_balance
+    - nike
+    - lululemon
+    - pet_park
+    - fish_fish
+    - et_pet
+    - dogcatstar
+    - monster_pet
+    - pet_good
+    - pet_paradise
+    - mahei
+    - ur_living
+  chill_3_2027:
+    - dji
+    - insta360
+    - shopee
+    - coupang
+    - uber_eats
   pay_wallet: [taishin_pay, taishin_pay_plus]
   pay_line: [line_pay, pluspay]
   # ponytail: 7-ELEVEN、全家的天天刷 3.3% 限台新 Pay。選支付方式會蓋掉店家，沒辦法同時對上，所以這兩家不放進天天刷。升級：一筆消費同時留下店家和支付方式。
@@ -164,6 +266,7 @@ groups:
     - zara
     - net_store
     - lululemon
+    - nanfang
   dining:
     - domestic_dining
     - zhanji
@@ -283,6 +386,8 @@ groups:
     - phoenix_tour
     - rich_travel
     - king_travel
+    - pasmo
+    - icoca
 rules:
   - id: chill_10
     label: Chill刷
@@ -299,6 +404,29 @@ rules:
     effective: *chill
     when: {schemes: [chill], regions: [domestic], any_merchant: ["group:chill_3"]}
     rate: 0.033
+  - id: chill_10_2027
+    label: Chill刷 2.0
+    effective: &chill2027 {from: "2027-01-01", to: "2027-03-31"}
+    when: {schemes: [chill], regions: [domestic], any_merchant: ["group:chill_10_2027"]}
+    rate: 0.10
+  - id: chill_5_2027
+    label: Chill刷 2.0
+    effective: *chill2027
+    when: {schemes: [chill], regions: [domestic], any_merchant: ["group:chill_5_2027"]}
+    rate: 0.05
+  - id: chill_3_2027
+    label: Chill刷 2.0
+    effective: *chill2027
+    when: {schemes: [chill], regions: [domestic], any_merchant: ["group:chill_3_2027"]}
+    rate: 0.033
+  - id: linepay_2027q1
+    label: LINE Pay領券加碼
+    effective: *chill2027
+    when: {regions: [domestic], rails: [line_pay], flags_all: ["enrolled:linepay_2027q1"]}
+    unless: {any_merchant: ["group:no_reward", insurance]}
+    mode: extra
+    rate: 0.007
+    cap: {id: richart_linepay_q1, max_reward: 300, period: calendar_month}
   - id: pay_wallet
     label: Pay著刷
     when: {schemes: [pay], rails: [taishin_pay, taishin_pay_plus], any_merchant: ["group:pay_wallet"]}

@@ -6,15 +6,17 @@ reward: cathay_tree_point
 source: https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list
 effective:
   from: "2026-01-01"
-  to: "2026-12-31"
+  to: "2027-06-30"
 settlement:
   note: 指定方案以當天最後一次切換回溯整天。沒切到的消費走一般消費。
   retroactive: calendar_day
-caveat: 費率依 2026 公開方案。LEVEL 2/3 的達成條件在銀行端，這裡只記你現在的等級。慶生月限生日當月切換，生日次月 1 日會自動切回集精選；名單每季公告，這裡是 2026 Q4（10/1~12/31）。慶生月的餐廳不含百貨、飯店、商場內門市，也不含透過訂票、線上訂位平台的消費。全支付 2026/4/22 起、固定回饋 2026/8/3 起，都到 12/31。秋日遊 12/1 起會自動切回集精選。集精選的超市不含大全聯。秋日遊的領券加碼、Klook 指定日本商品 5% 沒有計。日本實體 3.5% 要選「日本」，不含其他國家。全支付只算選了全支付的國內消費。
+caveat: 2027 上半年公告。Level 2/3 需達銀行任務；慶生月限生日當月，名單僅公告至 3/31。固定回饋須依銀行切換限制，海外 2.5% 限實體，一般消費不含保費。全支付限國內合格交易；PXPay 僅全聯，大全聯僅全支付。學費及四大超商、全聯/大全聯等非一般消費僅於指定方案才有回饋。童樂匯須本人及未成年子女均持國泰帳戶、符合監護人資格，於銀行解鎖後才可用；每月20日前達條件次月生效，不含不合格奶粉、藥品、第三方支付及商場內門市等。特約商店分期僅0.3%，餐券、到店付款或平台交易認定依各通路公告；踩點及領券額外獎勵未計。指定飯店僅住宿，私校學費限i繳費。
 tiers:
   - {id: l1, name: Level 1}
   - {id: l2, name: Level 2}
   - {id: l3, name: Level 3}
+flags:
+  - {id: family_unlocked, name: 已解鎖童樂匯}
 schemes:
   - {id: digital, name: 玩數位}
   - {id: dining, name: 樂饗購}
@@ -22,9 +24,10 @@ schemes:
   - {id: select, name: 集精選}
   - {id: fpg, name: 台塑家}
   - {id: pxpay, name: 全支付}
-  - {id: autumn, name: 秋日遊}
   - {id: birthday, name: 慶生月}
-  - {id: fixed, name: 固定回饋, lock_until: "2026-12-31"}
+  - {id: family, name: 童樂匯}
+  - {id: autumn, name: 秋日遊}
+  - {id: fixed, name: 固定回饋, lock_until: "2027-06-30"}
 switches:
   - {id: daily, max: 1, period: calendar_day, actions: [change_scheme]}
 groups:
@@ -68,7 +71,287 @@ groups:
     - mcdonalds
     - cosmed
     - watsons
+    - nanfang
   digital:
+    - apple_media
+    - google_play
+    - disney_plus
+    - netflix
+    - spotify
+    - youtube_premium
+    - max_streaming
+    - shopee
+    - momo
+    - pchome
+    - tree_mall
+    - coupang
+    - chatgpt
+    - canva
+    - claude
+    - cursor
+    - duolingo
+    - gamma
+    - gemini
+    - notion
+    - perplexity
+    - speak
+  travel:
+    - tokyo_disney
+    - harry_potter_tokyo
+    - usj
+    - suica
+    - uber
+    - grab
+    - thsr
+    - yoxi
+    - taiwan_taxi
+    - china_airlines
+    - eva_air
+    - starlux
+    - tigerair
+    - cathay_pacific
+    - peach
+    - emirates
+    - scoot
+    - jetstar
+    - jal
+    - ana
+    - airasia
+    - united
+    - singapore_air
+    - vietjet
+    - korean_air
+    - delta
+    - turkish
+    - qatar
+    - air_france
+    - hoshino
+    - disney_hotel
+    - toyoko_inn
+    - kkday
+    - klook
+    - agoda
+    - trip_com
+    - eztravel
+    - lion_travel
+    - cola_tour
+    - set_tour
+    - five_blessings
+    - rich_travel
+    - phoenix_tour
+    - ezfly
+    - win_tour
+    - sanhe_tour
+    - overseas_instore
+    - pasmo
+    - icoca
+    - cathay_hotels
+    - cozzi
+    - marriott_tw
+    - regent_hotels
+    - intercontinental_tw
+    - hanshe
+    - yunlang
+    - lakeshore
+    - evergreen_hotels
+    - hotel_royal
+    - hoshinoya_guguan
+  select:
+    - upower
+    - evoasis
+    - evalue
+    - icharging
+    - mazeking
+    - utaggo
+    - lopia
+    - cpc_gas
+    - family_mart
+  fpg:
+    - fpg_gas
+    - taiya_gas
+    - formosa_gas
+    - smile_gas
+    - fpg_biomed
+    - chang_gung_biotech
+    - fpg_veg
+    - fpg_shop
+    - seven_eleven
+    - family_mart
+    - hi_life
+  birthday_10:
+    - niu_hua
+    - cha_liu
+    - lao_jing
+    - uma_yakiniku
+    - ding_wang
+    - wu_lao_guo
+    - lao_sichuan
+    - jiang_lao_die_hotpot
+    - jiang_lao_die_shabu
+    - zhanji
+    - jiu_yin
+    - jun_yin
+    - brise
+    - haishang
+    - no_code
+    - li_chiu
+    - ru_jiao
+    - ru_yan
+    - ru_chang
+    - sam_won_garden
+    - xin_dongnan
+    - long_du
+    - ji_pin
+    - lao_xin
+    - cuo_mi
+    - yi_ding
+    - qing_jing_ze
+    - tang_zhan
+    - sushiro
+    - uncle_shawn
+    - pastaio
+    - pastaio_noodle
+    - qing_mu
+    - chih_rou_rou
+    - xiao_fangzhou
+    - mao_dondon
+    - mao_fang
+    - mao_shu
+    - aposo
+    - tokyo_disney
+    - usj
+    - playstation
+    - nintendo
+    - bahamut
+    - cashbox
+    - holiday_ktv
+    - star_ktv
+    - xiang_wenxin
+  birthday_5:
+    - funnow
+  birthday_35:
+    - shin_kong_mitsukoshi
+    - uber_eats
+    - klook
+  family_1:
+    - taipei_american_school
+    - taipei_european_school
+    - kang_chiao_school
+    - fuhsing_school
+    - weigel_school
+    - tsai_hsing_school
+    - kaohsiung_american_school
+    - morrison_academy
+    - dominican_school
+    - hsinchu_american_school
+    - li_ren_school
+    - washington_education
+    - taipei_kuei_shan
+    - eden
+    - red_nose
+    - tfcf
+    - syinlu
+    - cathay_foundation
+    - insurance
+  family_5:
+    - sushiro
+    - qiandu
+    - saizeriya
+    - syabuyo
+    - yayoi
+    - ootoya
+    - little_tree_food
+    - tamed_fox
+    - klook
+    - tokyo_disney
+    - usj
+    - xpark
+    - qiaohu_park
+    - lihpaoland
+    - leofoo_village
+    - formosan_aboriginal
+    - little_ding_dong
+    - janfusun
+    - eda_themepark
+    - playhouse
+    - window_on_china
+    - farglory_ocean
+    - ntsec
+    - westin_daxi
+    - silks_place_yilan
+    - cozzi
+    - fullon_lihpao
+    - eda_royal
+    - caesar_kenting
+    - farglory_hualien
+    - grand_cosmos_ruisui
+    - leofoo_resort
+    - famehall
+    - wellspring
+    - wyndham_sun_moon_lake
+    - taih_urban
+    - mu_hotel
+    - cadomo
+    - mamilove
+    - lovebaby
+    - bubuluv
+    - angelbaby
+    - yierle
+    - leezenbaby
+    - taobaby
+    - pretty_mom
+    - mamahao
+    - noodle_boo
+    - maruru
+    - konny
+    - books_com
+  family_10:
+    - yamaha_music
+    - iski
+    - baby_swim
+    - tutorabc_junior
+    - fiftyone_talk
+  dining_2026:
+    - far_eastern_sogo
+    - far_eastern_garden
+    - shin_kong_mitsukoshi
+    - far_eastern_dept
+    - taipei_101
+    - bellavita
+    - breeze
+    - uni_style
+    - eslite
+    - att4fun
+    - qsquare
+    - miramar
+    - noke
+    - takashimaya
+    - lalaport
+    - honhui
+    - taimall
+    - metro_walk
+    - big_city
+    - chungyo
+    - sogo_taichung
+    - dream_mall
+    - nice_plaza
+    - hanshin
+    - hanshin_arena
+    - crescent
+    - citylink
+    - showtime
+    - global_mall
+    - pacific_dept
+    - gloria_outlets
+    - skm_park
+    - mitsui_outlet
+    - uber_eats
+    - foodpanda
+    - domestic_dining
+    - mcdonalds
+    - cosmed
+    - watsons
+  digital_2026:
     - apple_media
     - google_play
     - disney_plus
@@ -92,7 +375,7 @@ groups:
     - notion
     - perplexity
     - speak
-  travel:
+  travel_2026:
     - tokyo_disney
     - harry_potter_tokyo
     - usj
@@ -149,7 +432,7 @@ groups:
     - win_tour
     - sanhe_tour
     - overseas_instore
-  select:
+  select_2026:
     - upower
     - evoasis
     - evalue
@@ -165,19 +448,7 @@ groups:
     - seven_eleven
     - family_mart
     - ikea
-  fpg:
-    - fpg_gas
-    - taiya_gas
-    - formosa_gas
-    - smile_gas
-    - fpg_biomed
-    - chang_gung_biotech
-    - fpg_veg
-    - fpg_shop
-    - seven_eleven
-    - family_mart
-    - hi_life
-  autumn_8:
+  autumn_8_2026:
     - jitang_sang
     - orange_shabu
     - extension_one
@@ -194,7 +465,7 @@ groups:
     - yamazaki
     - narikura
     - hands_lalaport
-  autumn_5:
+  autumn_5_2026:
     - ming_yao
     - donki
     - zheng_xian
@@ -222,12 +493,12 @@ groups:
     - tabelog
     - tablecheck
     - omakase
-  autumn_4:
+  autumn_4_2026:
     - narita_dfs
     - kix_dfs
     - chitose_dfs
     - fukuoka_dfs
-  autumn_35:
+  autumn_35_2026:
     - japan
     - suica
     - mos_burger
@@ -256,14 +527,14 @@ groups:
     - tsuruha
     - sapporo_drug
     - go_taxi
-  autumn_3:
+  autumn_3_2026:
     - mitsui_outlet
     - lalaport
     - uniqlo
     - gu
     - klook
     - trip_com
-  birthday_10:
+  birthday_10_2026:
     - dawan
     - cha_liu
     - lao_jing
@@ -307,87 +578,78 @@ groups:
     - holiday_ktv
     - star_ktv
     - xiang_wenxin
-  birthday_5:
-    - funnow
-  birthday_35:
-    - shin_kong_mitsukoshi
-    - uber_eats
-    - klook
+  family_school:
+    - taipei_american_school
+    - taipei_european_school
+    - kang_chiao_school
+    - fuhsing_school
+    - weigel_school
+    - tsai_hsing_school
+    - kaohsiung_american_school
+    - morrison_academy
+    - dominican_school
+    - hsinchu_american_school
+    - li_ren_school
+    - washington_education
+    - taipei_kuei_shan
+  general_excluded: [utilities, tax, telecom, easycard_autoload, seven_eleven, family_mart, hi_life, ok_mart, pxmart, da_quan_lian, mcdonalds]
 rules:
   - id: dining
+    effective: {from: "2027-01-01", to: "2027-06-30"}
     label: 樂饗購
-    when: {schemes: [dining], any_merchant: ["group:dining"]}
+    when: {schemes: [dining], regions: [domestic], any_merchant: ["group:dining"]}
     rate_by_tier: &level {l1: 0.02, l2: 0.03, l3: 0.033}
   - id: digital
+    effective: {from: "2027-01-01", to: "2027-06-30"}
     label: 玩數位
     when: {schemes: [digital], any_merchant: ["group:digital"]}
     rate_by_tier: *level
   - id: travel
+    effective: {from: "2027-01-01", to: "2027-06-30"}
     label: 趣旅行
     when: {schemes: [travel], any_merchant: ["group:travel"]}
     rate_by_tier: *level
   - id: travel_overseas
+    effective: {from: "2027-01-01", to: "2027-06-30"}
     label: 趣旅行海外
-    when: {schemes: [travel], regions: [overseas]}
+    when: {schemes: [travel], regions: [overseas], rails: [card_present, apple_pay, google_pay, samsung_pay]}
     rate_by_tier: *level
   - id: select
+    effective: {from: "2027-01-01", to: "2027-06-30"}
     label: 集精選
     when: {schemes: [select], any_merchant: ["group:select"]}
     rate: 0.02
   - id: fpg
+    effective: {from: "2027-01-01", to: "2027-06-30"}
     label: 台塑家
     when: {schemes: [fpg], any_merchant: ["group:fpg"]}
     rate: 0.02
   - id: fixed_overseas
     label: 固定回饋海外
-    effective: {from: "2026-08-03", to: "2026-12-31"}
-    when: {schemes: [fixed], regions: [overseas]}
+    effective: {from: "2027-01-01", to: "2027-06-30"}
+    when: {schemes: [fixed], regions: [overseas], rails: [card_present, apple_pay, google_pay, samsung_pay]}
+    unless: {any_merchant: [insurance, "group:general_excluded", "group:family_school"]}
     rate: 0.025
   - id: fixed_general
     kind: general
     label: 固定回饋
-    effective: {from: "2026-08-03", to: "2026-12-31"}
+    effective: {from: "2027-01-01", to: "2027-06-30"}
     when: {schemes: [fixed]}
-    unless: {any_merchant: [insurance]}
+    unless: {any_merchant: [insurance, "group:general_excluded", "group:family_school"]}
     rate: 0.012
   - id: pxpay
     label: 全支付
-    effective: {from: "2026-04-22", to: "2026-12-31"}
-    when: {schemes: [pxpay], regions: [domestic], rails: [pxpay], any_merchant: [pxpay]}
+    effective: {from: "2027-01-01", to: "2027-06-30"}
+    when: {schemes: [pxpay], regions: [domestic], rails: [pxpay], any_merchant: [pxpay, pxmart, da_quan_lian]}
     rate: 0.02
-  - id: autumn_8
-    label: 秋日遊
-    effective: &autumn {from: "2026-10-01", to: "2026-11-30"}
-    when: {schemes: [autumn], any_merchant: ["group:autumn_8"]}
-    rate: 0.08
-  - id: autumn_5
-    label: 秋日遊
-    effective: *autumn
-    when: {schemes: [autumn], any_merchant: ["group:autumn_5"]}
-    rate: 0.05
-  - id: autumn_uniqlo_jp
-    label: 秋日遊
-    effective: *autumn
-    when: {schemes: [autumn], regions: [overseas], any_merchant: [uniqlo]}
-    rate: 0.05
-  - id: autumn_4
-    label: 秋日遊
-    effective: *autumn
-    when: {schemes: [autumn], any_merchant: ["group:autumn_4"]}
-    rate: 0.04
-  - id: autumn_35
-    label: 秋日遊
-    effective: *autumn
-    when: {schemes: [autumn], any_merchant: ["group:autumn_35"]}
-    rate: 0.035
-  - id: autumn_3
-    label: 秋日遊
-    effective: *autumn
-    when: {schemes: [autumn], any_merchant: ["group:autumn_3"]}
-    rate: 0.03
+  - id: pxpay_pxmart
+    effective: {from: "2027-01-01", to: "2027-06-30"}
+    label: 全支付（PXPay 全聯）
+    when: {schemes: [pxpay], regions: [domestic], rails: [pxpay_wallet], any_merchant: [pxpay_wallet, pxmart]}
+    rate: 0.02
   - id: birthday_10
     label: 慶生月
-    effective: &birthday {from: "2026-10-01", to: "2026-12-31"}
+    effective: &birthday {from: "2027-01-01", to: "2027-03-31"}
     when: {schemes: [birthday], any_merchant: ["group:birthday_10"]}
     rate: 0.10
   - id: birthday_5
@@ -400,7 +662,123 @@ rules:
     effective: *birthday
     when: {schemes: [birthday], any_merchant: ["group:birthday_35"]}
     rate: 0.035
+  - id: family_1
+    effective: {from: "2027-01-01", to: "2027-06-30"}
+    label: 童樂匯
+    when: {schemes: [family], flags_all: [family_unlocked], any_merchant: ["group:family_1"]}
+    rate: 0.01
+  - id: family_5
+    effective: {from: "2027-01-01", to: "2027-06-30"}
+    label: 童樂匯
+    when: {schemes: [family], flags_all: [family_unlocked], any_merchant: ["group:family_5"]}
+    rate: 0.05
+  - id: family_10
+    effective: {from: "2027-01-01", to: "2027-06-30"}
+    label: 童樂匯
+    when: {schemes: [family], flags_all: [family_unlocked], any_merchant: ["group:family_10"]}
+    rate: 0.1
   - id: general
+    effective: {from: "2027-01-01", to: "2027-06-30"}
+    kind: general
+    label: 一般消費
+    unless: {any_merchant: ["group:general_excluded", "group:family_school"]}
+    rate: 0.003
+
+  # 2026 上線期間保留舊規則；到期不再列為可切換方案。
+  - id: dining_2026
+    effective: {from: "2026-01-01", to: "2026-12-31"}
+    label: 樂饗購
+    when: {schemes: [dining], any_merchant: ["group:dining_2026"]}
+    rate_by_tier: &level_2026 {l1: 0.02, l2: 0.03, l3: 0.033}
+  - id: digital_2026
+    effective: {from: "2026-01-01", to: "2026-12-31"}
+    label: 玩數位
+    when: {schemes: [digital], any_merchant: ["group:digital_2026"]}
+    rate_by_tier: *level_2026
+  - id: travel_2026
+    effective: {from: "2026-01-01", to: "2026-12-31"}
+    label: 趣旅行
+    when: {schemes: [travel], any_merchant: ["group:travel_2026"]}
+    rate_by_tier: *level_2026
+  - id: travel_overseas_2026
+    effective: {from: "2026-01-01", to: "2026-12-31"}
+    label: 趣旅行海外
+    when: {schemes: [travel], regions: [overseas]}
+    rate_by_tier: *level_2026
+  - id: select_2026
+    effective: {from: "2026-01-01", to: "2026-12-31"}
+    label: 集精選
+    when: {schemes: [select], any_merchant: ["group:select_2026"]}
+    rate: 0.02
+  - id: fpg_2026
+    effective: {from: "2026-01-01", to: "2026-12-31"}
+    label: 台塑家
+    when: {schemes: [fpg], any_merchant: ["group:fpg"]}
+    rate: 0.02
+  - id: fixed_overseas_2026
+    label: 固定回饋海外
+    effective: {from: "2026-08-03", to: "2026-12-31"}
+    when: {schemes: [fixed], regions: [overseas]}
+    rate: 0.025
+  - id: fixed_general_2026
+    kind: general
+    label: 固定回饋
+    effective: {from: "2026-08-03", to: "2026-12-31"}
+    when: {schemes: [fixed]}
+    unless: {any_merchant: [insurance]}
+    rate: 0.012
+  - id: pxpay_2026
+    label: 全支付
+    effective: {from: "2026-04-22", to: "2026-12-31"}
+    when: {schemes: [pxpay], regions: [domestic], rails: [pxpay], any_merchant: [pxpay]}
+    rate: 0.02
+  - id: autumn_8_2026
+    label: 秋日遊
+    effective: &autumn_2026 {from: "2026-10-01", to: "2026-11-30"}
+    when: {schemes: [autumn], any_merchant: ["group:autumn_8_2026"]}
+    rate: 0.08
+  - id: autumn_5_2026
+    label: 秋日遊
+    effective: *autumn_2026
+    when: {schemes: [autumn], any_merchant: ["group:autumn_5_2026"]}
+    rate: 0.05
+  - id: autumn_uniqlo_jp_2026
+    label: 秋日遊
+    effective: *autumn_2026
+    when: {schemes: [autumn], regions: [overseas], any_merchant: [uniqlo]}
+    rate: 0.05
+  - id: autumn_4_2026
+    label: 秋日遊
+    effective: *autumn_2026
+    when: {schemes: [autumn], any_merchant: ["group:autumn_4_2026"]}
+    rate: 0.04
+  - id: autumn_35_2026
+    label: 秋日遊
+    effective: *autumn_2026
+    when: {schemes: [autumn], any_merchant: ["group:autumn_35_2026"]}
+    rate: 0.035
+  - id: autumn_3_2026
+    label: 秋日遊
+    effective: *autumn_2026
+    when: {schemes: [autumn], any_merchant: ["group:autumn_3_2026"]}
+    rate: 0.03
+  - id: birthday_10_2026
+    label: 慶生月
+    effective: &birthday_2026 {from: "2026-10-01", to: "2026-12-31"}
+    when: {schemes: [birthday], any_merchant: ["group:birthday_10_2026"]}
+    rate: 0.10
+  - id: birthday_5_2026
+    label: 慶生月
+    effective: *birthday_2026
+    when: {schemes: [birthday], any_merchant: ["group:birthday_5"]}
+    rate: 0.05
+  - id: birthday_35_2026
+    label: 慶生月
+    effective: *birthday_2026
+    when: {schemes: [birthday], any_merchant: ["group:birthday_35"]}
+    rate: 0.035
+  - id: general_2026
+    effective: {from: "2026-01-01", to: "2026-12-31"}
     kind: general
     label: 一般消費
     unless: {any_merchant: [utilities, insurance, tax]}

@@ -1,4 +1,4 @@
-version: 9
+version: 10
 format: 3
 merchants: merchants.yaml
 currencies: currencies.yaml
